@@ -459,6 +459,41 @@ a:focus-visible {
   display: none !important;
 }
 
+/* Video Card */
+.video-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video-title {
+  margin: 0 0 2px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.video-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.video-frame-wrap {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #020617;
+  border: 1px solid var(--border-subtle);
+}
+
+.mcp-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+}
+
 .progress-block {
   display: flex;
   flex-direction: column;

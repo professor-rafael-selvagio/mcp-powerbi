@@ -1,3 +1,6 @@
 .DS_Store
 passo-a-passo.html
 passo-a-passo_files/
+video-mcp/node_modules/
+video-mcp/.remotion/
+video-mcp/out/

@@ -1,0 +1,21 @@
+{
+  "name": "video-mcp",
+  "version": "1.0.0",
+  "description": "Vídeo curto 16:9 explicando o que é MCP (Model Context Protocol)",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts McpExplainer out/explicacao-mcp.mp4"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
