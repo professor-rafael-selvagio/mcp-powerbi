@@ -1,0 +1,30 @@
+# Power BI + IA (MCP) — Passo a Passo Direto
+
+Manual web interativo passo a passo para criar gráficos no Power BI pedindo para a IA diretamente pelo VS Code via servidor MCP.
+
+**Acesse online:** [https://professor-rafael-selvagio.github.io/mcp-powerbi/](https://professor-rafael-selvagio.github.io/mcp-powerbi/)
+
+## Recursos do manual
+
+- **Checklist interativo:** marque cada um dos 13 passos conforme avança (progresso salvo automaticamente no navegador).
+- **Botões de copiar:** copie comandos de terminal e prompts do Copilot com um clique.
+- **Montador de prompt (Passo 12):** preencha o nome da página e o gráfico desejado para gerar o prompt pronto.
+- **Visualização ampliada (Passo 10):** clique na imagem de referência do MCP Server para ampliar em tela cheia.
+- **Seção "Deu ruim?":** soluções rápidas em acordeão para os problemas mais comuns.
+- **Tema Claro / Escuro e layout responsivo:** funciona em desktop, tablet e celular.
+
+## Uso local
+
+```bash
+cd /Users/rafael.selvagio/Projetos/MyApps/SoftwaresIA/apps/Manual/mcp-powerbi
+python3 -m http.server 8080
+```
+
+Depois abra `http://localhost:8080` no navegador.
+
+## Autoria
+
+Desenvolvido por **Prof. Esp. Rafael de Sena Selvagio**
+
+- GitHub: [professor-rafael-selvagio](https://github.com/professor-rafael-selvagio)
+- LinkedIn: [/in/rafaelselvagio](https://www.linkedin.com/in/rafaelselvagio/)
