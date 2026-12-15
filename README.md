@@ -6,7 +6,8 @@ Manual web interativo passo a passo para criar gráficos no Power BI pedindo par
 
 ## Recursos do manual
 
-- **Checklist interativo:** marque cada um dos 13 passos conforme avança (progresso salvo automaticamente no navegador).
+- **Dois modos de visualização:** alterne entre a versão **Simplificada** (7 passos essenciais, padrão) e a versão **Completa** (todos os 13 passos). Links diretos: `?modo=simplificada` ou `?modo=completa`.
+- **Checklist interativo:** marque cada passo conforme avança (progresso salvo automaticamente no navegador).
 - **Botões de copiar:** copie comandos de terminal e prompts do Copilot com um clique.
 - **Montador de prompt (Passo 12):** preencha o nome da página e o gráfico desejado para gerar o prompt pronto.
 - **Visualização ampliada (Passo 10):** clique na imagem de referência do MCP Server para ampliar em tela cheia.

@@ -1,6 +1,6 @@
-const TOTAL_STEPS = 13;
 const PROGRESS_KEY = 'mcp-powerbi-progress';
 const THEME_KEY = 'mcp-powerbi-theme';
+const MODE_KEY = 'mcp-powerbi-mode';
 
 const themeToggleBtn = document.getElementById('theme-toggle');
 const sidebarNav = document.getElementById('sidebar-nav');
@@ -8,6 +8,7 @@ const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 const mobileNavToggle = document.getElementById('mobile-nav-toggle');
 const mobileNavClose = document.getElementById('mobile-nav-close');
 const resetProgressBtn = document.getElementById('reset-progress-btn');
+const modeButtons = Array.from(document.querySelectorAll('#mode-switch .mode-btn[data-mode]'));
 
 const progressBar = document.getElementById('progress-bar');
 const progressText = document.getElementById('progress-text');
@@ -93,15 +94,29 @@ function saveCompletedSteps(set) {
 }
 
 const completedSteps = loadCompletedSteps();
+let activeMode = 'simplificada';
+
+function getInitialMode() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramMode = params.get('modo');
+    if (paramMode === 'simplificada' || paramMode === 'completa') {
+      return paramMode;
+    }
+    const savedMode = localStorage.getItem(MODE_KEY);
+    if (savedMode === 'simplificada' || savedMode === 'completa') {
+      return savedMode;
+    }
+  } catch {
+    // Ignore URL/storage errors
+  }
+  return 'simplificada';
+}
 
 function syncProgressUI() {
-  const count = completedSteps.size;
-  const pct = Math.round((count / TOTAL_STEPS) * 100);
-
-  if (progressBar) progressBar.style.width = `${pct}%`;
-  if (progressText) progressText.textContent = `${count} de ${TOTAL_STEPS} passos (${pct}%)`;
-  if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(count));
-  if (topbarProgressPill) topbarProgressPill.textContent = `${count}/${TOTAL_STEPS} concluídos`;
+  const visibleCards = Array.from(document.querySelectorAll('.step-card:not([hidden])'));
+  const totalVisible = visibleCards.length;
+  let doneVisible = 0;
 
   document.querySelectorAll('input[data-step-check]').forEach((checkbox) => {
     const stepNum = Number(checkbox.dataset.stepCheck);
@@ -109,10 +124,73 @@ function syncProgressUI() {
     checkbox.checked = done;
     const card = document.querySelector(`.step-card[data-step="${stepNum}"]`);
     card?.classList.toggle('is-done', done);
+    if (card && !card.hidden && done) {
+      doneVisible += 1;
+    }
     const navLink = document.querySelector(`.nav-step-link[data-nav-step="${stepNum}"]`);
     navLink?.classList.toggle('is-done', done);
   });
+
+  const pct = totalVisible > 0 ? Math.round((doneVisible / totalVisible) * 100) : 0;
+
+  if (progressBar) progressBar.style.width = `${pct}%`;
+  if (progressText) progressText.textContent = `${doneVisible} de ${totalVisible} passos (${pct}%)`;
+  if (progressTrack) {
+    progressTrack.setAttribute('aria-valuemax', String(totalVisible));
+    progressTrack.setAttribute('aria-valuenow', String(doneVisible));
+  }
+  if (topbarProgressPill) topbarProgressPill.textContent = `${doneVisible}/${totalVisible} concluídos`;
 }
+
+function applyMode(mode, { updateUrl = true } = {}) {
+  activeMode = mode === 'completa' ? 'completa' : 'simplificada';
+
+  for (const btn of modeButtons) {
+    const isSelected = btn.dataset.mode === activeMode;
+    btn.classList.toggle('is-active', isSelected);
+    btn.setAttribute('aria-pressed', String(isSelected));
+  }
+
+  document.querySelectorAll('[data-mode-only="completa"]').forEach((el) => {
+    el.hidden = activeMode !== 'completa';
+  });
+
+  let seq = 1;
+  document.querySelectorAll('.step-card').forEach((card) => {
+    if (card.hidden) return;
+    const numEl = card.querySelector('.step-num');
+    if (numEl) {
+      numEl.textContent = String(seq);
+    }
+    const stepId = card.dataset.step;
+    const navLabel = document.querySelector(`.nav-step-link[data-nav-step="${stepId}"] .nav-step-label`);
+    if (navLabel) {
+      const baseLabel = navLabel.dataset.label || navLabel.textContent;
+      navLabel.textContent = `${seq}. ${baseLabel}`;
+    }
+    seq += 1;
+  });
+
+  try {
+    localStorage.setItem(MODE_KEY, activeMode);
+  } catch {
+    // Ignore storage errors
+  }
+
+  if (updateUrl) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('modo', activeMode);
+    history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  syncProgressUI();
+}
+
+modeButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyMode(btn.dataset.mode, { updateUrl: true });
+  });
+});
 
 document.querySelectorAll('input[data-step-check]').forEach((checkbox) => {
   checkbox.addEventListener('change', () => {
@@ -133,7 +211,7 @@ resetProgressBtn?.addEventListener('click', () => {
   syncProgressUI();
 });
 
-syncProgressUI();
+applyMode(getInitialMode(), { updateUrl: false });
 
 async function copyText(text) {
   if (navigator.clipboard?.writeText) {

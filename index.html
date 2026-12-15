@@ -90,31 +90,31 @@
       <nav class="step-nav">
         <div class="nav-group">
           <a href="#parte-1" class="nav-group-link">Parte 1 — Instalações</a>
-          <a href="#passo-1" class="nav-step-link" data-nav-step="1"><span class="nav-dot"></span><span>1. Node.js</span></a>
-          <a href="#passo-2" class="nav-step-link" data-nav-step="2"><span class="nav-dot"></span><span>2. VS Code</span></a>
-          <a href="#passo-3" class="nav-step-link" data-nav-step="3"><span class="nav-dot"></span><span>3. Extensão Power BI</span></a>
-          <a href="#passo-4" class="nav-step-link" data-nav-step="4"><span class="nav-dot"></span><span>4. CLIs de autoria</span></a>
+          <a href="#passo-1" class="nav-step-link" data-nav-step="1" data-mode-only="completa"><span class="nav-dot"></span><span class="nav-step-label" data-label="Node.js">1. Node.js</span></a>
+          <a href="#passo-2" class="nav-step-link" data-nav-step="2"><span class="nav-dot"></span><span class="nav-step-label" data-label="VS Code">2. VS Code</span></a>
+          <a href="#passo-3" class="nav-step-link" data-nav-step="3"><span class="nav-dot"></span><span class="nav-step-label" data-label="Extensão Power BI">3. Extensão Power BI</span></a>
+          <a href="#passo-4" class="nav-step-link" data-nav-step="4" data-mode-only="completa"><span class="nav-dot"></span><span class="nav-step-label" data-label="CLIs de autoria">4. CLIs de autoria</span></a>
         </div>
 
         <div class="nav-group">
           <a href="#parte-2" class="nav-group-link">Parte 2 — Power BI Desktop</a>
-          <a href="#passo-5" class="nav-step-link" data-nav-step="5"><span class="nav-dot"></span><span>5. Fazer backup</span></a>
-          <a href="#passo-6" class="nav-step-link" data-nav-step="6"><span class="nav-dot"></span><span>6. Salvar como PBIP</span></a>
-          <a href="#passo-7" class="nav-step-link" data-nav-step="7"><span class="nav-dot"></span><span>7. Liberar acesso externo</span></a>
+          <a href="#passo-5" class="nav-step-link" data-nav-step="5" data-mode-only="completa"><span class="nav-dot"></span><span class="nav-step-label" data-label="Fazer backup">5. Fazer backup</span></a>
+          <a href="#passo-6" class="nav-step-link" data-nav-step="6"><span class="nav-dot"></span><span class="nav-step-label" data-label="Salvar como PBIP">6. Salvar como PBIP</span></a>
+          <a href="#passo-7" class="nav-step-link" data-nav-step="7" data-mode-only="completa"><span class="nav-dot"></span><span class="nav-step-label" data-label="Liberar acesso externo">7. Liberar acesso externo</span></a>
         </div>
 
         <div class="nav-group">
           <a href="#parte-3" class="nav-group-link">Parte 3 — Conectar VS Code</a>
-          <a href="#passo-8" class="nav-step-link" data-nav-step="8"><span class="nav-dot"></span><span>8. Abrir pasta do projeto</span></a>
-          <a href="#passo-9" class="nav-step-link" data-nav-step="9"><span class="nav-dot"></span><span>9. Chat para "Local"</span></a>
-          <a href="#passo-10" class="nav-step-link" data-nav-step="10"><span class="nav-dot"></span><span>10. Ligar servidor MCP</span></a>
+          <a href="#passo-8" class="nav-step-link" data-nav-step="8"><span class="nav-dot"></span><span class="nav-step-label" data-label="Abrir pasta do projeto">8. Abrir pasta do projeto</span></a>
+          <a href="#passo-9" class="nav-step-link" data-nav-step="9"><span class="nav-dot"></span><span class="nav-step-label" data-label="Chat para &quot;Local&quot;">9. Chat para "Local"</span></a>
+          <a href="#passo-10" class="nav-step-link" data-nav-step="10"><span class="nav-dot"></span><span class="nav-step-label" data-label="Ligar servidor MCP">10. Ligar servidor MCP</span></a>
         </div>
 
         <div class="nav-group">
           <a href="#parte-4" class="nav-group-link">Parte 4 — Criar gráficos</a>
-          <a href="#passo-11" class="nav-step-link" data-nav-step="11"><span class="nav-dot"></span><span>11. Testar conexão</span></a>
-          <a href="#passo-12" class="nav-step-link" data-nav-step="12"><span class="nav-dot"></span><span>12. Primeiro gráfico</span></a>
-          <a href="#passo-13" class="nav-step-link" data-nav-step="13"><span class="nav-dot"></span><span>13. Aplicar no Power BI</span></a>
+          <a href="#passo-11" class="nav-step-link" data-nav-step="11"><span class="nav-dot"></span><span class="nav-step-label" data-label="Testar conexão">11. Testar conexão</span></a>
+          <a href="#passo-12" class="nav-step-link" data-nav-step="12" data-mode-only="completa"><span class="nav-dot"></span><span class="nav-step-label" data-label="Primeiro gráfico">12. Primeiro gráfico</span></a>
+          <a href="#passo-13" class="nav-step-link" data-nav-step="13" data-mode-only="completa"><span class="nav-dot"></span><span class="nav-step-label" data-label="Aplicar no Power BI">13. Aplicar no Power BI</span></a>
         </div>
 
         <div class="nav-group">
@@ -130,7 +130,13 @@
     <div class="content-column">
       <main class="manual-main">
         <section class="card hero-card" aria-labelledby="manual-title">
-          <h2 id="manual-title" class="hero-title">Passo a Passo - Direto</h2>
+          <div class="hero-head">
+            <h2 id="manual-title" class="hero-title">Passo a Passo - Direto</h2>
+            <div id="mode-switch" class="mode-switch" role="group" aria-label="Versão do manual">
+              <button type="button" class="mode-btn is-active" data-mode="simplificada" aria-pressed="true">Simplificada</button>
+              <button type="button" class="mode-btn" data-mode="completa" aria-pressed="false">Completa</button>
+            </div>
+          </div>
           <div class="callout callout-objective">
             <span class="callout-icon" aria-hidden="true">🎯</span>
             <div>
@@ -157,7 +163,7 @@
             <h2>Parte 1 — Instalações</h2>
           </header>
 
-          <article id="passo-1" class="card step-card" data-step="1">
+          <article id="passo-1" class="card step-card" data-step="1" data-mode-only="completa">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num">1</span>
@@ -219,7 +225,7 @@
             </div>
           </article>
 
-          <article id="passo-4" class="card step-card" data-step="4">
+          <article id="passo-4" class="card step-card" data-step="4" data-mode-only="completa">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num">4</span>
@@ -258,7 +264,7 @@
             <h2>Parte 2 — Preparar o Power BI Desktop</h2>
           </header>
 
-          <article id="passo-5" class="card step-card" data-step="5">
+          <article id="passo-5" class="card step-card" data-step="5" data-mode-only="completa">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num">5</span>
@@ -302,7 +308,7 @@
             </div>
           </article>
 
-          <article id="passo-7" class="card step-card" data-step="7">
+          <article id="passo-7" class="card step-card" data-step="7" data-mode-only="completa">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num">7</span>
@@ -441,7 +447,7 @@
             </div>
           </article>
 
-          <article id="passo-12" class="card step-card" data-step="12">
+          <article id="passo-12" class="card step-card" data-step="12" data-mode-only="completa">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num">12</span>
@@ -478,7 +484,7 @@
             </div>
           </article>
 
-          <article id="passo-13" class="card step-card" data-step="13">
+          <article id="passo-13" class="card step-card" data-step="13" data-mode-only="completa">
             <div class="step-head">
               <div class="step-title-wrap">
                 <span class="step-num">13</span>
@@ -512,11 +518,11 @@
             </details>
             <details class="accordion-item">
               <summary>A IA diz que não tem as ferramentas</summary>
-              <p>Confira se o servidor MCP está ligado (<strong>Passo 10</strong>) e se o Power BI Desktop está aberto com o projeto.</p>
+              <p>Confira se o servidor MCP está ligado (<a href="#passo-10">Ligar o servidor MCP</a>) e se o Power BI Desktop está aberto com o projeto.</p>
             </details>
             <details class="accordion-item">
               <summary>O gráfico não aparece</summary>
-              <p>Confira se você salvou como <code>.pbip</code> (<strong>Passo 6</strong>) e se abriu a pasta certa no VS Code (<strong>Passo 8</strong>).</p>
+              <p>Confira se você salvou como <code>.pbip</code> (<a href="#passo-6">Salvar como projeto PBIP</a>) e se abriu a pasta certa no VS Code (<a href="#passo-8">Abrir a pasta do projeto</a>).</p>
             </details>
           </div>
         </section>

@@ -406,11 +406,57 @@ a:focus-visible {
   gap: 16px;
 }
 
+.hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .hero-title {
   margin: 0;
   font-size: clamp(1.35rem, 2.5vw, 1.7rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  gap: 3px;
+}
+
+.mode-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 12px;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.step-card[hidden],
+.nav-step-link[hidden] {
+  display: none !important;
 }
 
 .progress-block {
